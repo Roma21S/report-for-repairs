@@ -1,0 +1,65 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="{% url 'dashboard' %}">
+            <img src="/static/img/logo.png" alt="ИнфоЦентр" height="30" onerror="this.style.display='none'">
+            ИнфоЦентр
+            <span class="badge bg-primary" style="font-size:.65rem;">Сервис</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nav">
+            <ul class="navbar-nav me-auto">
+                {% if user.is_authenticated %}
+                <li class="nav-item"><a class="nav-link" href="{% url 'dashboard' %}"><i class="bi bi-speedometer2"></i> Главная</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'request_list' %}"><i class="bi bi-list-check"></i> Заявки</a></li>
+                {% if not user.is_master %}
+                <li class="nav-item"><a class="nav-link" href="{% url 'request_create' %}"><i class="bi bi-plus-circle"></i> Создать заявку</a></li>
+                {% endif %}
+                {% if user.role == 'manager' or user.is_superuser or user.role == 'admin' %}
+                <li class="nav-item"><a class="nav-link" href="{% url 'statistics' %}"><i class="bi bi-bar-chart-line"></i> Статистика</a></li>
+                {% endif %}
+                {% if user.is_superuser or user.role == 'admin' %}
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"><i class="bi bi-gear"></i> Администрирование</a>
+                    <ul class="dropdown-menu dropdown-menu-dark">
+                        <li><a class="dropdown-item" href="{% url 'user_list' %}"><i class="bi bi-people"></i> Пользователи</a></li>
+                        <li><a class="dropdown-item" href="{% url 'device_type_list' %}"><i class="bi bi-pc-display"></i> Типы устройств</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="{% url 'deleted_list' %}"><i class="bi bi-archive"></i> Архив заявок</a></li>
+                        <li><a class="dropdown-item" href="{% url 'deleted_users' %}"><i class="bi bi-person-x"></i> Архив пользователей</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="/admin/"><i class="bi bi-shield-lock"></i> Django Admin</a></li>
+                    </ul>
+                </li>
+                {% endif %}
+                {% else %}
+                <li class="nav-item"><a class="nav-link" href="{% url 'request_list' %}"><i class="bi bi-eye"></i> Просмотр заявок</a></li>
+                {% endif %}
+            </ul>
+            <ul class="navbar-nav ms-auto align-items-center">
+                {% if user.is_authenticated %}
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle d-flex align-items-center gap-2" href="#" data-bs-toggle="dropdown">
+                        {% if user.avatar %}<img src="{{ user.avatar.url }}" width="28" height="28" class="rounded-circle" style="object-fit:cover;">{% else %}<i class="bi bi-person-circle fs-5"></i>{% endif %}
+                        {{ user.get_full_name|default:user.username }}
+                        <span class="badge bg-secondary" style="font-size:.65rem;">{{ user.get_role_display_name }}</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark">
+                        <li><a class="dropdown-item" href="{% url 'profile' %}"><i class="bi bi-person"></i> Профиль</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <form method="post" action="{% url 'logout' %}">{% csrf_token %}
+                                <button type="submit" class="dropdown-item text-danger"><i class="bi bi-box-arrow-right"></i> Выйти</button>
+                            </form>
+                        </li>
+                    </ul>
+                </li>
+                {% else %}
+                <li class="nav-item"><a class="nav-link" href="{% url 'login' %}"><i class="bi bi-box-arrow-in-right"></i> Войти</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'register' %}"><i class="bi bi-person-plus"></i> Регистрация</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>

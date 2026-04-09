@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Регистрация — ИнфоЦентр</title>
+    <link rel="icon" href="/static/img/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="bg-dark d-flex align-items-center justify-content-center min-vh-100 py-4">
+
+<div class="card shadow-lg border-0" style="width:480px;max-width:95vw;border-radius:14px;overflow:hidden;">
+    <div class="card-header bg-dark text-white text-center py-3">
+        <h5 class="mb-0 fw-bold"><i class="bi bi-person-plus me-2"></i>Регистрация клиента</h5>
+        <small class="text-secondary">ИнфоЦентр — Система заявок на ремонт</small>
+    </div>
+    <div class="card-body p-4">
+        <form method="post" novalidate>
+            {% csrf_token %}
+            <div class="row g-3 mb-3">
+                <div class="col-6">
+                    <label class="form-label fw-semibold">Фамилия <span class="text-danger">*</span></label>
+                    {{ form.last_name }}
+                    {% if form.last_name.errors %}<div class="text-danger small">{{ form.last_name.errors.0 }}</div>{% endif %}
+                </div>
+                <div class="col-6">
+                    <label class="form-label fw-semibold">Имя <span class="text-danger">*</span></label>
+                    {{ form.first_name }}
+                    {% if form.first_name.errors %}<div class="text-danger small">{{ form.first_name.errors.0 }}</div>{% endif %}
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Логин <span class="text-danger">*</span></label>
+                {{ form.username }}
+                {% if form.username.errors %}<div class="text-danger small">{{ form.username.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Телефон</label>
+                {{ form.phone }}
+            </div>
+            <div class="row g-3 mb-4">
+                <div class="col-6">
+                    <label class="form-label fw-semibold">Пароль <span class="text-danger">*</span></label>
+                    {{ form.password1 }}
+                    {% if form.password1.errors %}<div class="text-danger small">{{ form.password1.errors.0 }}</div>{% endif %}
+                </div>
+                <div class="col-6">
+                    <label class="form-label fw-semibold">Подтверждение <span class="text-danger">*</span></label>
+                    {{ form.password2 }}
+                    {% if form.password2.errors %}<div class="text-danger small">{{ form.password2.errors.0 }}</div>{% endif %}
+                </div>
+            </div>
+            <button type="submit" class="btn btn-success w-100 py-2 fw-semibold">
+                <i class="bi bi-person-check me-2"></i>Зарегистрироваться
+            </button>
+        </form>
+        <hr class="my-3">
+        <div class="text-center">
+            <small class="text-muted">Уже есть аккаунт?</small>
+            <a href="{% url 'login' %}" class="btn btn-outline-primary btn-sm ms-2">Войти</a>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
